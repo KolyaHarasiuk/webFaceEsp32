@@ -189,15 +189,17 @@ String prepareSTM32Commands(const VRXConfig& config) {
             // Звичайні дані
             result += "vrx " + String(i) + "," + String(aux_param) + "," + String(n) + "," + String(i);
             if (config.type == "frequency") {
-                result += "," + String(config.frequencies[i]);
+                // band=0, channel=0, freq=значення
+                result += ",0,0," + String(config.frequencies[i]);
             } else { // channel_band
                 int band_idx = getBandIndex(config.bands[i]);
                 int channel_num = config.channels[i];
-                result += "," + String(band_idx) + "," + String(channel_num);
+                // band, channel, freq=0
+                result += "," + String(band_idx) + "," + String(channel_num) + ",0";
             }
         } else {
             // Заповнюємо нулями
-            result += "vrx " + String(i) + ",0,0,0,0,0";
+            result += "vrx " + String(i) + ",0,0,0,0,0,0";
         }
         result += "\n";
     }
